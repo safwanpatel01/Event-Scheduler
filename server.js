@@ -54,11 +54,7 @@ app.use(
 );
 
 
-mongoose
-  .connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => console.log('Connected to MongoDB'))
-  .catch((error) => console.error('MongoDB connection error:', error));
-
+mongoose.connect('mongodb://localhost:27017/auth');
 
 const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
